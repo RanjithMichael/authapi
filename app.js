@@ -1,15 +1,24 @@
 const express = require('express');
-const cors = require('cors');
 const dotenv = require('dotenv');
-const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
+const errorHandler = require('./middlewares/errorHandler');
 
 dotenv.config();
-connectDB();
 
 const app = express();
-app.use(cors());
+
+// Middleware
 app.use(express.json());
 
-app.use('/api/auth', require('./routes/auth'));
+// Root route
+app.get('/', (req, res) => {
+  res.send('🚀 AuthAPI is running!');
+});
+
+// Auth routes
+app.use('/api/auth', authRoutes);
+
+// Error handler
+app.use(errorHandler);
 
 module.exports = app;
